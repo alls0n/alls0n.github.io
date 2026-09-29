@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/carousel.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/lightbox.css">
 </head>
 <body>
   <div class="shell">
@@ -24,6 +25,7 @@
          <img src="images/al_favicon.png">
       </a>
       <nav class="sidebar__nav" aria-label="Main">
+        <a href="index.html">Home</a>
         <a href="al-projects.html">Projects</a>
         <a href="al-gallery.html">Gallery</a>
       </nav>
@@ -31,81 +33,99 @@
 
     <!-- ===== MAIN (replace everything inside for other pages) ===== -->
     <main class="main">
-      <div class="split">
-        <div class="split__content">
-          <header class="split__header">
-            <h1>Allison Lee</h1>
-          </header>
+      <header class="page-header">
+        <h1><span class="initial">A</span>llison</h1>
+      </header>
 
-          <section class="split__text">
-            <p>I'm a fourth year studying CS & Design at Northeastern University. From San Francisco, based in Boston.</p>
-            <p>Open-minded and motivated by curiosity, I'm seeking opportunities to challenge myself and grow in technical & creative roles. </p>
-            <p><a href="al-projects.html">See my projects!</a></p>
-          </section>
-        </div>
-        
-        <section class="split__media">
-          <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Featured work">
-            <div class="carousel__track" tabindex="0">
-              <!-- Add or remove <figure> slides as needed. Put your images in an /images folder. -->
-              <figure class="carousel__slide">
-                <img src="images/gallery/2025/summer25/This_piggy.png" alt="Featured 1: This Little Piggy" onerror="this.remove()">
-                <figcaption><strong>Featured:</strong> This Little Piggy</figcaption>
-              </figure>
-              <figure class="carousel__slide">
-                <img src="images/gallery/2026/botb_ig_graphic.PNG" alt="Featured 2: Battle of the Bands" onerror="this.remove()">
-                <figcaption><strong>Featured:</strong> Battle of the Bands - Collateral</figcaption>
-              </figure>
-              <figure class="carousel__slide">
-                <span class="img-bordered-wrap">
-                  <img src="images/gallery/2024/summer24/layout6-24.png" alt="Featured 3: Type Layout" onerror="this.remove()">
-                </span>
-                <figcaption><strong>Featured:</strong> Type Layout</figcaption>
-              </figure>
-              <figure class="carousel__slide">
-                <span class="img-bordered-wrap">
-                  <img src="images/gallery/2024/spring24/Info_Laundry2-24.png" alt="Featured 4: Laundry Informational" onerror="this.remove()">
-                </span>
-                <figcaption><strong>Featured:</strong> Laundry Informational</figcaption>
-              </figure>
-              <figure class="carousel__slide">
-                <img src="images/gallery/otherprev/usagi7-22.png" alt="Featured 5: Bunnie Render" onerror="this.remove()">
-                <figcaption><strong>Featured:</strong> Untitled - Render</figcaption>
-              </figure>
-            </div>
-
-            <div class="carousel__bar">
-              <span class="carousel__status" aria-live="polite"> 1 / 5</span>
-              <div class="carousel__buttons">
-                <button type="button" data-dir="-1">Previous</button>
-                <button type="button" data-dir="1">Next</button>
-              </div>
-            </div>
-          </div>
+      <!---
+      <div class="bio-row">
+        <section class="bio-col">
+          <p>Currently a fourth year at Northeastern University studying CS & Design. Based in Boston; originally from San Francisco.</p>
         </section>
+        <section class="bio-col">
+          <p>Open-minded and motivated by curiosity, I'm seeking opportunities to challenge myself and grow in technical & creative roles.</p>
+          <p><a href="al-projects.html">See my projects!</a></p>
+        </section>
+      </div> -->
 
-      </div>
+      <div class="carousel carousel--fill carousel--strip carousel--lightbox" role="region" aria-roledescription="carousel" aria-label="Featured work">
+        <div class="carousel__track" tabindex="0">
 
-      <!--
-        For other pages, swap the .split block above for something like:
+          <figure class="carousel__slide carousel__slide--text carousel__slide--text-left">
+            <div class="carousel__text">
+              <p>Currently a fourth year at Northeastern University studying CS & Design.</p>
+              <p>Based in Boston; originally from San Francisco.</p>
+            </div>
+          </figure>
 
-        <div class="page">
-          <h1>About</h1>
-          <p>Your content...</p>
+          <figure class="carousel__slide carousel__slide--text carousel__slide--text-right">
+            <div class="carousel__text">
+              <p>Open-minded and motivated by curiosity, I'm seeking opportunities to challenge myself and grow in technical & creative roles.</p>
+              <p><a href="al-projects.html">See my projects!</a></p>
+            </div>
+          </figure>
+
+          <figure class="carousel__slide carousel__slide--text carousel__slide--text-left">
+            <div class="carousel__text">
+              <a href="#" data-jump="3">Featured work >></a>
+            </div>
+          </figure>
+
+          <figure class="carousel__slide">
+            <img src="images/gallery/2025/summer25/This_piggy.png" alt="Featured 1: This Little Piggy" onerror="this.remove()">
+            <figcaption><strong>Featured:</strong> This Little Piggy</figcaption>
+          </figure>
+
+          <figure class="carousel__slide">
+            <img src="images/gallery/2026/botb_ig_graphic.PNG" alt="Featured 2: Battle of the Bands - Collateral" onerror="this.remove()">
+            <figcaption><strong>Featured:</strong> Battle of the Bands - Collateral</figcaption>
+          </figure>
+
+          <figure class="carousel__slide">
+            <span class="img-bordered-wrap">
+              <img src="images/gallery/2024/summer24/layout6-24.png" alt="Featured 3: Type Layout" onerror="this.remove()">
+            </span>
+            <figcaption><strong>Featured:</strong> Type Layout</figcaption>
+          </figure>
+
+          <figure class="carousel__slide">
+            <span class="img-bordered-wrap">
+              <img src="images/gallery/2024/spring24/Info_Laundry2-24.png" alt="Featured 4: Laundry Informational" onerror="this.remove()">
+            </span>
+            <figcaption><strong>Featured:</strong> Laundry Informational</figcaption>
+          </figure>
+
+          <figure class="carousel__slide">
+            <img src="images/gallery/otherprev/usagi7-22.png" alt="Featured 5: Bunnie Render" onerror="this.remove()">
+            <figcaption><strong>Featured:</strong> Bunnie - Render</figcaption>
+          </figure>
         </div>
-      -->
+      </div>
     </main>
 
     <!-- ===== FOOTER (keep identical on every page) ===== -->
     <footer class="footer">
-      <div class="footer__corner">c.2026</div>
+      <div class="footer__corner">c. 2026</div>
       <div class="footer__body">
-        <p>(415)316-8530</p>
-        <p><a href="mailto:lee.allison@northeastern.edu">lee.allison@northeastern.edu</a></p>
+        <p><a href="pdfs/Lee_Allison_Resume.pdf" target="_blank" rel="noopener"> Resume</a></p>
+        <p><a href="mailto:lee.allison@northeastern.edu" target="_blank" rel="noopener noreferrer">lee.allison@northeastern.edu</a></p>
       </div>
     </footer>
 
+    <div class="img-lightbox" id="imgLightbox" hidden>
+      <div class="img-lightbox__backdrop" data-close></div>
+      <button type="button" class="img-lightbox__nav img-lightbox__nav--prev" aria-label="Previous image">‹</button>
+      <div class="img-lightbox__panel" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button type="button" class="img-lightbox__close" data-close aria-label="Close">✕</button>
+        <img class="img-lightbox__img" src="" alt="">
+        <p class="img-lightbox__caption"></p>
+      </div>
+      <button type="button" class="img-lightbox__nav img-lightbox__nav--next" aria-label="Next image">›</button>
+    </div>
+
   </div>
+
   <script src="carousel.js"></script>
+  <script src="image-lightbox.js"></script>
 </body>
 </html>

@@ -4,24 +4,54 @@
 .carousel--projects .carousel__slide {
   flex: 0 0 clamp(300px, 62%, 760px);  /* wide enough to read, next project peeks in */
   background: var(--paper);            /* hides the placeholder X behind the text */
+  /*border-right: var(--line);           /* thin line between works */
 }
 
-/*
 .project-card__head {
-  padding: clamp(0.5rem, .75vw, 1rem) var(--gutter);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;                          /* "midway up" — raise/lower this to taste */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem var(--gutter);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(100%);          /* hidden below the visible area */
+  transition: transform 0.25s ease;
+  pointer-events: none;                 /* invisible panel can't block clicks on the image */
+}
+
+.project-card:hover .project-card__head,
+.project-card:focus-within .project-card__head {
+  transform: translateY(0);
+  pointer-events: auto;                 /* re-enabled once it's actually visible */
+}
+
+.project-card__head p {
+  margin: 0;
+  max-width: 100%;
+}
+/*
+.project-card__head .btn {
+  align-self: flex-start;
+  border-left: var(--line);
   border-top: var(--line);
-}*/
+}
 
 .project-card__head {
   display: flex;
   align-items: center;         /* text stays vertically centered in the row */
-  border-top: var(--line);
+  /*border-top: var(--line);
   /* no padding here any more */
-}
+/*}
 
 .project-card__head p {
-  flex: 1;                     /* takes the free space, pushing the button right */
-  min-width: 0;                /* lets long titles wrap instead of shoving the button out */
+  flex: 1;                      takes the free space, pushing the button right 
+  min-width: 0;                 lets long titles wrap instead of shoving the button out 
   margin: 0;
   padding: clamp(0.5rem, .75vw, 1rem) var(--gutter);
 }
@@ -44,7 +74,20 @@
   margin: 0;
 }
 /*.project-card__figures figure + figure { border-left: var(--line); }*/
-.project-card__figures figcaption { font-size: 0.875rem; }
+.project-card__figures figcaption {
+  position: absolute;      /* was static/in-flow */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;      /* new: centers the caption text */
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.7);   /* was: background: var(--paper); */
+  font-size: 1rem;
+
+  opacity: 0;                      /* new: hidden by default */
+  transition: opacity 0.2s ease;   /* new: fades instead of popping */
+  font-size: 1rem;
+}
 
 /* Link wrapper keeps the image shrinking to fit */
 .project-card__figures figure > a {

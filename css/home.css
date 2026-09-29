@@ -1,56 +1,39 @@
+/* Home page: header, then a two-column bio row, then the carousel spans the bottom */
 
-/* Home page: half text, half carousel */
-.split {
-  flex: 1 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.bio-row {
+  flex: none;
+  display: flex;
+  /*border-bottom: var(--line);*/
+}
+
+.bio-col {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem) var(--gutter);   /* was: padding: var(--gutter); */
 }
 
 /*
-.page-header, .split__header {
-  flex: none;
-  align-items: center;           /* centers the title if the min-height is taller than the text needs */
-  /*min-height: var(--sidebar-w);  /* lines the border up with the icon's bottom edge */
-  /*padding: clamp(1rem, 3vw, 2rem) var(--gutter);
-  /*padding: clamp(0.75rem, 2vw, 1.25rem) var(--gutter);
-  /*padding: clamp(1rem, 3vw, 2rem) var(--gutter);*/
-  /*border-bottom: var(--line);
-/*}
-
-.page-header h1, .split__header h1 {
-  margin: 0;
+.bio-col + .bio-col {
+  border-left: var(--line);
 }*/
 
-.split__text {
-  /*padding: clamp(1.5rem, 4vw, 4rem); /*1.5rem, 4vw, 4rem*/
-  padding: var(--gutter);
+.bio-col p {
+  max-width: 30rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.3;          /* shortened line height, as asked */
 }
 
-.split__text > * {
-  max-width: 34rem;
+.bio-col p:last-child {
+  margin-bottom: 0;
 }
 
-.split__text p {
-  margin: 0 0 1.25rem;
-}
-
-.split__media {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 420px;
-  border-left: var(--line);
-}
-
-/* Small screens: narrower rails, text stacks above the carousel */
-
+/* Small screens: stack the two bio columns instead of side by side */
 @media (max-width: 800px) {
-  .split {
-    grid-template-columns: 1fr;
+  .bio-row {
+    flex-direction: column;
   }
 
-  .split__media {
-    min-height: 0;
+  .bio-col + .bio-col {
     border-left: 0;
     border-top: var(--line);
   }

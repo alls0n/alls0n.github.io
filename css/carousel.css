@@ -8,6 +8,8 @@
   flex: 1; /*was 1*/
   flex-direction: column;
   min-height: 0;
+
+  padding-block: 0.5rem;   /* Padding around the whole strip, between it and whatever's above/below it */
 }
 
 .carousel__track {
@@ -39,7 +41,7 @@
 .carousel__slide {
   display: flex; 
   flex-direction: column; /*added these two*/
-
+  padding-block: 3rem;   /* new: space above/below the image itself */
   position: relative;
   flex: 0 0 100%;
   margin: 0;
@@ -53,18 +55,72 @@
     var(--paper);*/
 }
 
+
+/* Text slide: a carousel figure holding copy instead of an image */
+.carousel__slide--text {
+  justify-content: center;      /* vertically centers the text block in the slide */
+  padding: 1rem var(--gutter);
+  background: var(--paper);
+}
+
+.carousel__text {
+  max-width: 20rem;
+}
+
+.carousel__text p {
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.carousel__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* First slide: text block sits at the right edge, lines right-aligned */
+.carousel__slide--text-right .carousel__text {
+  /*margin-left: auto;*/
+  text-align: right;
+}
+
+/* Second slide: text block sits at the left edge, lines left-aligned */
+.carousel__slide--text-left .carousel__text {
+  /*margin-right: auto;*/
+  text-align: left;
+}
+
+.carousel__slide figcaption {
+  position: absolute;      /* was static/in-flow */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;      /* new: centers the caption text */
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.7);   /* was: background: var(--paper); */
+  font-size: 1rem;
+
+  opacity: 0;                      /* new: hidden by default */
+  transition: opacity 0.2s ease;   /* new: fades instead of popping */
+  pointer-events: none;            /* new: lets clicks pass through to the image */
+}
+
+.carousel__slide:hover figcaption,
+.carousel__slide:focus-within figcaption {
+  opacity: 1;
+}
+
+/*
 .carousel__slide figcaption {
   padding: 0.75rem 1rem;
-  border-top: var(--line);
+  /*border-top: var(--line);
   background: var(--paper);
   font-size: 1rem;
-}
+}*/
 
 .carousel__slide img {
   position: static;
   flex: 1;
-  width: 100%;
   height: 100%;
+  width: 100%; /*was 100*/
   object-fit: contain;
   background: var(--paper);
   /* no border here */
@@ -105,14 +161,14 @@
 /* Strip: several slides visible, the next one peeking in from the right */
 .carousel--strip .carousel__slide {
   flex: 0 0 clamp(260px, 38%, 560px);  /* slide width; smaller number = more visible at once */
-  border-right: var(--line);           /* thin line between works */
+  /*border-right: var(--line);           /* thin line between works */
 }
 
 .carousel__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: var(--line);
+  /*border-top: var(--line);*/
   font-size: 1rem;
 }
 
@@ -131,7 +187,7 @@
 
   padding: 0.75rem 1.25rem;
   border: 0;
-  border-left: var(--line);
+  /*border-left: var(--line);*/
   background: var(--paper);
   color: var(--ink);
   font: inherit;

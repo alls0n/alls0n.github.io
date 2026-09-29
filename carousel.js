@@ -18,6 +18,19 @@ document.querySelectorAll(".carousel").forEach(function (root) {
     else                                       track.scrollBy({ left: dir * step() });
   }
 
+  // Jump to a specific slide (used by the "jump" links)
+  function goto(i) {
+    i = (i + slides) % slides;
+    track.scrollTo({ left: i * step(), behavior: "smooth" });
+  }
+
+  root.querySelectorAll("[data-jump]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      goto(Number(link.dataset.jump));
+    });
+  });
+
   root.querySelectorAll(".carousel__buttons button").forEach(function (btn) {
     btn.addEventListener("click", function () { go(Number(btn.dataset.dir)); });
   });

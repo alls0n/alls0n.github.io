@@ -25,7 +25,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  border-bottom: var(--line);
+  /*border-bottom: var(--line);*/
   color: var(--ink);
   text-decoration: none;
 }
@@ -41,10 +41,11 @@
 }
 
 .sidebar__nav a {
-  padding: 1rem 0.5rem;
-  border-bottom: var(--line);
+  padding: 0.7rem 0.5rem;
+  /*border-bottom: var(--line);*/
   font-size: 1rem;
   font-weight: 600;
+  line-height: 1.25;              /* new — tighter text line-height, in case a label wraps */
   text-align: center;
   text-decoration: none;
 }
@@ -103,7 +104,6 @@
   flex: 1 0 auto;
   width: 100%;
   max-width: 46rem;
-  /*padding: clamp(1.5rem, 4vw, 4rem);*/
   padding: var(--gutter);
 }
 
@@ -115,15 +115,29 @@
   flex: none;
   min-height: var(--sidebar-w);   /* ties the line to the icon's bottom edge */
   padding: clamp(0.75rem, 2vw, 1.25rem) var(--gutter);
-  /*padding: clamp(1rem, 3vw, 2rem) var(--gutter);*/
-  border-bottom: var(--line);
 }
 
 .page-header h1,
 .split__header h1 {
   margin: 0;
+  display: flex;             /* new: lets the initial and the rest sit on one baseline, sized independently */
+  align-items: baseline;
+  gap: 0.05em;
+  font-size: 1rem;           /* the "rest of the word" size */
+  font-family: var(--font-body);   /* new: matches body text */
+  font-size: var(--body-size);     /* new: matches body text size, see below */
+  font-weight: 400;
   /*font-size: clamp(1.25rem, 3.5vw, 2.75rem);*/
   /*font-size: clamp(1.25rem, 2vw, 1.75rem);   /* smaller than the hero h1, so it never outgrows the icon */
+}
+
+.page-header .initial,
+.split__header .initial {
+  font-family: var(--font-display);   /* new: keeps the big letter in the display font */
+  font-size: 2.5rem;
+  /*font-size: clamp(1.5rem, 5vw, 2.5rem);   /* the big first-letter size — tune to taste */
+  font-weight: 700;
+  line-height: 1;
 }
 
 /* Heading strip for interior pages */
@@ -140,6 +154,11 @@
 
 /** Small screens: narrower rails, text stacks above the carousel */
 @media (max-width: 800px) {
+  .page-header .initial,
+  .split__header .initial {
+    font-size: 1.5rem;
+  }
+
   .sidebar__nav a {
       font-size: 0.875rem;
       padding: 0.875rem 0.25rem;

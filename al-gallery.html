@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/carousel.css">
+  <link rel="stylesheet" href="css/lightbox.css">
 </head>
 <body>
   <div class="shell">
@@ -23,6 +24,7 @@
          <img src="images/al_favicon.png">
       </a>
       <nav class="sidebar__nav" aria-label="Main">
+        <a href="index.html">Home</a>
         <a href="al-projects.html">Projects</a>
         <a href="al-gallery.html">Gallery</a>
       </nav>
@@ -30,27 +32,30 @@
 
     <!-- ===== MAIN (replace everything inside for other pages) ===== -->
     <main class="main">
-        <header class="page-header">
-            <h1>Gallery</h1>
-        </header>
 
-        <div class="carousel carousel--fill carousel--strip" role="region" aria-roledescription="carousel" aria-label="Featured work">
+        <header class="page-header"><h1><span class="initial">G</span>allery</h1></header>
+
+        <div class="carousel carousel--fill carousel--strip carousel--lightbox" role="region" aria-roledescription="carousel" aria-label="Featured work">
             <div class="carousel__track" tabindex="0">
                 <!-- Add or remove <figure> slides as needed. Put your images in an /images folder. -->
                   <!--SPRING 2026-->
-                  <figure class="carousel__slide"><img src="images/gallery/2026/botb_artists_graphic.PNG" alt="Battle of the Bands Artist Announcement Graphic" onerror="this.remove()"> </figure>
+                  <figure class="carousel__slide"><img src="images/gallery/2026/botb_artists_graphic.PNG" alt="Battle of the Bands Artist Announcement Graphic" onerror="this.remove()"> 
+                    <figcaption>BotB 2026</figcaption></figure>
                   <figure class="carousel__slide"><img src="images/gallery/2026/botb_qr_graphic.PNG" alt="Battle of the Bands Flyer" onerror="this.remove()"> </figure>
-                  <figure class="carousel__slide"><img src="images/gallery/2026/wpi_carclubback.PNG" alt="WPI Car Club Shirt Back" onerror="this.remove()"> </figure>
+                  <figure class="carousel__slide"><img src="images/gallery/2026/wpi_carclubback.PNG" alt="WPI Car Club Shirt Back" onerror="this.remove()">
+                    <figcaption>WPI Car Club 2026</figcaption></figure>
                   <figure class="carousel__slide"><img src="images/gallery/2026/wpi_carclubfront.PNG" alt="WPI Car Club Shirt Front" onerror="this.remove()"> </figure>
                   <!--FALL 2025-->
                   <figure class="carousel__slide"><img src="images/gallery/2025/fall25/lawn_nissan_11-25.png" alt="Nissan Lawn Events Poster" onerror="this.remove()"> </figure>
                   <figure class="carousel__slide"><img src="images/gallery/2025/fall25/lawn_ducati_11-25.png" alt="Ducati Lawn Events Poster" onerror="this.remove()"> </figure>
                   <figure class="carousel__slide"><img src="images/gallery/2025/fall25/lawn_saab_11-25.png" alt="Saab Lawn Events Poster" onerror="this.remove()"> </figure>
                   <!--SUMMER 2025-->
-                  <figure class="carousel__slide"><img src="images/gallery/2025/summer25/NickiPosterRedesign1.png" alt="Nicki Poster Redesign" onerror="this.remove()"> </figure>
+                  <figure class="carousel__slide"><img src="images/gallery/2025/summer25/NickiPosterRedesign1.png" alt="Nicki Poster Redesign" onerror="this.remove()">
+                    <figcaption>Poster Redesign 2025</figcaption></figure>
                   <figure class="carousel__slide"><img src="images/gallery/2025/summer25/NickiPosterRedesign2-8-25.png" alt="Nicki Poster Redesign" onerror="this.remove()"> </figure>
                   <figure class="carousel__slide"><img src="images/gallery/2025/summer25/NickiPosterRedesign3-8-25.png" alt="Nicki Poster Redesign" onerror="this.remove()"> </figure>
-                  <figure class="carousel__slide"><img src="images/gallery/2025/summer25/This_piggy.png" alt="This Little Piggy" onerror="this.remove()"></figure>
+                  <figure class="carousel__slide"><img src="images/gallery/2025/summer25/This_piggy.png" alt="This Little Piggy" onerror="this.remove()">
+                    <figcaption>Nursery Icons 2025</figcaption></figure>
                   <figure class="carousel__slide"><img src="images/gallery/2025/summer25/Old_macdonald.png" alt="Old MacDonald" onerror="this.remove()"></figure>
                   <figure class="carousel__slide"><img src="images/gallery/2025/summer25/UPC_code.png" alt="UPC Code Redesign" onerror="this.remove()"></figure>
                   <!--FALL 2024 (Skip Spring '25)-->
@@ -102,14 +107,26 @@
 
     <!-- ===== FOOTER (keep identical on every page) ===== -->
     <footer class="footer">
-      <div class="footer__corner">c.2026</div>
+      <div class="footer__corner">c. 2026</div>
       <div class="footer__body">
-        <p>(415)316-8530</p>
-        <p><a href="mailto:lee.allison@northeastern.edu">lee.allison@northeastern.edu</a></p>
+        <p><a href="pdfs/Lee_Allison_Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
+        <p><a href="mailto:lee.allison@northeastern.edu" target="_blank" rel="noopener noreferrer">lee.allison@northeastern.edu</a></p>
       </div>
     </footer>
 
+    <div class="img-lightbox" id="imgLightbox" hidden>
+      <div class="img-lightbox__backdrop" data-close></div>
+      <button type="button" class="img-lightbox__nav img-lightbox__nav--prev" aria-label="Previous image">‹</button>
+      <div class="img-lightbox__panel" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button type="button" class="img-lightbox__close" data-close aria-label="Close">✕</button>
+        <img class="img-lightbox__img" src="" alt="">
+        <p class="img-lightbox__caption"></p>
+      </div>
+      <button type="button" class="img-lightbox__nav img-lightbox__nav--next" aria-label="Next image">›</button>
+    </div>
   </div>
+
 <script src="carousel.js"></script>
+<script src="image-lightbox.js"></script>
 </body>
 </html>

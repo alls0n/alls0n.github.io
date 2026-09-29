@@ -18,6 +18,9 @@
   --font-body: "Assistant", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --gutter: clamp(1.5rem, 4vw, 4rem);
+  --body-size: 1rem;
+  /*--body-size: 10px;   /* new */
+  /*--body-size: clamp(10px, 1.2vw, 14px); */
 }
 
 *,
@@ -36,8 +39,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: var(--body-size);
+  line-height: 1.25;
 }
 
 h1,

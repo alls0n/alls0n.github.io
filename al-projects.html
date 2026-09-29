@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/carousel.css">
   <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/lightbox.css">
 </head>
 <body>
   <div class="shell">
@@ -24,6 +25,7 @@
          <img src="images/al_favicon.png">
       </a>
       <nav class="sidebar__nav" aria-label="Main">
+        <a href="index.html">Home</a>
         <a href="al-projects.html">Projects</a>
         <a href="al-gallery.html">Gallery</a>
       </nav>
@@ -31,68 +33,64 @@
 
     <!-- ===== MAIN (replace everything inside for other pages) ===== -->
     <main class="main">
-    <header class="page-header"><h1>Projects</h1></header>
+
+    <header class="page-header"><h1><span class="initial">P</span>rojects</h1></header>
 
     <div class="carousel carousel--fill carousel--strip carousel--projects" role="region" aria-roledescription="carousel" aria-label="Projects">
         <div class="carousel__track" tabindex="0">
 
           <article class="carousel__slide project-card">
-            <div class="project-card__figures">
-              <figure><img src="images/projects/sleep2stream/Shot(1).jpg"></figure>
-            </div>
-            <div class="project-card__head">
-              <p><strong>We Grow Microgreens: </strong>Brand Design Audit</p>
-              <a class="btn" href="https://www.figma.com/proto/..." target="_blank" rel="noopener">Documentation</a>
-            </div>
+              <div class="project-card__figures">
+                <figure>
+                  <a href="#" data-pdf="pdfs/sleep2stream5-25.pdf" target="_blank" rel="noopener">
+                    <img src="images/projects/s2s_mockup.jpg" alt="Sleep2Stream App UI">
+                  </a>
+                </figure>
+              </div>
+              
+              <div class="project-card__head">
+                <p><strong>Sleep2Stream </strong></p>
+                <p>Dream transcription intervention -- UI/UX, research, testing</p>
+                <a href="https://www.figma.com/proto/JoATxyzzNaQQm8qHLohUK9/Apple-Dreams---Sleep2Stream?node-id=6018-4869&p=f&t=ySha34W7VSFTJFdv-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A5&starting-point-node-id=6018%3A4869&show-proto-sidebar=1" target="_blank" rel="noopener" rel="noreferrer">Interact</a>
+              </div>
           </article>
 
           <article class="carousel__slide project-card">
               <div class="project-card__figures">
                 <figure>
-                  <a href="https://www.figma.com/proto/JoATxyzzNaQQm8qHLohUK9/Apple-Dreams---Sleep2Stream?node-id=6018-4869&p=f&t=ySha34W7VSFTJFdv-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A5&starting-point-node-id=6018%3A4869&show-proto-sidebar=1" target="_blank">
-                    <img src="images/projects/sleep2stream/Shot(1).jpg" alt="Sleep2Stream App UI">
+                    <img src="images/projects/WGM_Mockup.jpg" alt="WGM Website UI">
+                </figure>
+                <div class="project-card__head">
+                  <p><strong>We Grow Microgreens, LLC</strong></p>
+                  <p>Unifying a small business' brand identity from physical to web.</p>
+                  <a href="https://www.wegrowmicrogreens.com" target="_blank" rel="noopener noreferrer">See the site</a>
+                </div>
+              </div>
+          </article>
+
+          <article class="carousel__slide project-card">
+              <div class="project-card__figures">
+                <figure>
+                  <a href="#" data-pdf="pdfs/remotecooker4-25.pdf" target="_blank" rel="noopener">
+                    <img src="images/projects/rc_mockup.jpg" alt="RemoteCooker App UI">
                   </a>
                 </figure>
-                <figure>
-                  <img src="images/projects/sleep2stream/Shot.jpg" alt="Sleep2Stream Multiscreens">
-                </figure>
               </div>
-              
+
               <div class="project-card__head">
-                <p><strong>Sleep2Stream: </strong>IxD Dream Transcription Intervention</p>
-                <a class="btn" href="https://www.figma.com/proto/..." target="_blank" rel="noopener">Documentation</a>
+                <p><strong>RemoteCooker</strong></p>
+                <p>Digital translation of appliance app over NYT design conventions</p>
+                <a href="https://www.figma.com/proto/9EIlv0hgiU0w0rUzMAVQhe/W---Allison-Lee?node-id=6049-750&starting-point-node-id=6049%3A750&t=CleeSOnuySs251xW-1" target="_blank" rel="noopener">Interact</a>
               </div>
           </article>
 
-          <article class="carousel__slide project-card">
-            <div class="project-card__figures">
-              <figure><img src="images/projects/sleep2stream/Shot(1).jpg"></figure>
+          <!--
+          <article class="carousel__slide carousel__slide--text carousel__slide--text-left">
+            <div class="carousel__text">
+              <p>More Coming Soon</p>
             </div>
-            <div class="project-card__head">
-              <p><strong>Ryukoi: </strong>Martial Arts Training App</p>
-              <a class="btn" href="https://www.figma.com/proto/..." target="_blank" rel="noopener">Documentation</a>
-            </div>
-          </article>
+          </article>-->
 
-          <article class="carousel__slide project-card">
-            <div class="project-card__figures">
-              <figure><img src="images/projects/sleep2stream/Shot(1).jpg"></figure>
-            </div>
-            <div class="project-card__head">
-              <p><strong>Tastemakers Magazine: </strong>Article & Collateral Design</p>
-              <a class="btn" href="https://www.figma.com/proto/..." target="_blank" rel="noopener">See More</a>
-            </div>
-          </article>
-
-          <article class="carousel__slide project-card">
-            <div class="project-card__figures">
-              <figure><img src="images/projects/sleep2stream/Shot(1).jpg"></figure>
-            </div>
-            <div class="project-card__head">
-              <p><strong>Communicating Data: </strong>Information Design</p>
-              <a class="btn" href="https://www.figma.com/proto/..." target="_blank" rel="noopener">See More</a>
-            </div>
-          </article>
         </div>
         <!--
         <div class="carousel__bar">
@@ -106,14 +104,25 @@
 
     <!-- ===== FOOTER (keep identical on every page) ===== -->
     <footer class="footer">
-      <div class="footer__corner">c.2026</div>
+      <div class="footer__corner">c. 2026</div>
       <div class="footer__body">
-        <p>(415)316-8530</p>
-        <p><a href="mailto:lee.allison@northeastern.edu">lee.allison@northeastern.edu</a></p>
+        <p><a href="pdfs/Lee_Allison_Resume.pdf" target="_blank" rel="noopener"> Resume</a></p>
+        <p><a href="mailto:lee.allison@northeastern.edu" target="_blank" rel="noopener noreferrer">lee.allison@northeastern.edu</a></p>
       </div>
     </footer>
 
   </div>
+
+  <div class="lightbox" id="pdfLightbox" hidden>
+  <div class="lightbox__backdrop" data-close></div>
+  <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Document preview">
+    <button type="button" class="lightbox__close" data-close aria-label="Close">✕</button>
+    <iframe class="lightbox__frame" src="" title="Document preview"></iframe>
+  </div>
+</div>
+
 <script src="carousel.js"></script>
+<script src="lightbox.js"></script>
+
 </body>
 </html>
