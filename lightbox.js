@@ -35,4 +35,14 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !lightbox.hidden) close();
   });
+
+  var preferNewTab = window.matchMedia("(max-width: 800px), (pointer: coarse)");
+
+  document.querySelectorAll("[data-pdf]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (preferNewTab.matches) return;   // let the link open the PDF in a new tab
+      e.preventDefault();
+      open(link.dataset.pdf);
+    });
+  });
 })();

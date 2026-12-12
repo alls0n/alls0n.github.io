@@ -117,3 +117,28 @@
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
+
+@media (hover: none) {
+  .carousel__slide figcaption {
+    opacity: 1;
+  }
+
+  .project-card__head {
+    position: static;
+    height: auto;
+    transform: none;
+    pointer-events: auto;
+    padding: 0.5rem var(--gutter);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --sidebar-w: 56px;
+    --footer-h: 56px;
+  }
+
+  .carousel--projects .carousel__slide {
+    flex-basis: 85%;
+  }
+}
