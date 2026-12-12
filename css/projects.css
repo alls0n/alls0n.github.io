@@ -91,10 +91,29 @@
 
 /* Link wrapper keeps the image shrinking to fit */
 .project-card__figures figure > a {
+  position: relative;          /* add to your existing rule so the cue anchors to the image */
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
 }
+
+.project-card__cue {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: var(--line);
+  background: var(--paper);
+  font-size: var(--body-size);
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;        /* clicks fall through to the link */
+}
+
 .project-card__figures a:hover img { opacity: 0.8; }
 .project-card__figures a:focus-visible { outline-offset: -3px; }
+.project-card__figures a:hover .project-card__cue {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
